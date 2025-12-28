@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Health Tracker App </title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 380px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1565c0;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: #f5f9ff;
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin: 0 0 10px;
+            color: #0d47a1;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .input-group label {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .input-group input {
+            width: 80px;
+            padding: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #1565c0;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #0d47a1;
+        }
+
+        canvas {
+            margin-top: 15px;
+        }
+
+        .summary {
+            text-align: center;
+            font-size: 14px;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .smartwatch {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .watch-tile {
+            background: #e3f2fd;
+            border-radius: 14px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .watch-tile h4 {
+            margin: 5px 0;
+            color: #1565c0;
+        }
+
+        .watch-tile span {
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>Health Tracker</h1>
+
+    <!-- Input Interface -->
+    <div class="card">
+        <h3>Daily Input</h3>
+        <div class="input-group">
+            <label>Steps</label>
+            <input type="number" id="steps" value="6000">
+        </div>
+        <div class="input-group">
+            <label>Sleep (hrs)</label>
+            <input type="number" id="sleep" value="7">
+        </div>
+        <div class="input-group">
+            <label>Water (L)</label>
+            <input type="number" id="water" value="2">
+        </div>
+        <div class="input-group">
+            <label>Weight (kg)</label>
+            <input type="number" id="weight" value="65">
+        </div>
+        <button onclick="updateData()">Update Data</button>
+    </div>
+
+    <!-- Smartwatch Style UI -->
+    <div class="card">
+        <h3>Quick View</h3>
+        <div class="smartwatch">
+            <div class="watch-tile">
+                <h4>Steps</h4>
+                <span id="sSteps">6000</span>
+            </div>
+            <div class="watch-tile">
+                <h4>Sleep</h4>
+                <span id="sSleep">7 hrs</span>
+            </div>
+            <div class="watch-tile">
+                <h4>Water</h4>
+                <span id="sWater">2 L</span>
+            </div>
+            <div class="watch-tile">
+                <h4>Weight</h4>
+                <span id="sWeight">65 kg</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics -->
+    <div class="card">
+        <h3>Weekly Analytics</h3>
+        <canvas id="healthChart"></canvas>
+    </div>
+
+    <!-- Weekly Summary -->
+    <div class="card">
+        <h3>Weekly Summary</h3>
+        <div class="summary" id="summaryText">
+            Keep tracking your health consistently for better insights!
+        </div>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('healthChart').getContext('2d');
+
+    let chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Steps', 'Sleep', 'Water', 'Weight'],
+            datasets: [{
+                label: 'Health Metrics',
+                data: [6000, 7, 2, 65],
+                backgroundColor: ['#42a5f5', '#66bb6a', '#26c6da', '#ffa726']
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+
+    function updateData() {
+        const steps = document.getElementById('steps').value;
+        const sleep = document.getElementById('sleep').value;
+        const water = document.getElementById('water').value;
+        const weight = document.getElementById('weight').value;
+
+        document.getElementById('sSteps').innerText = steps;
+        document.getElementById('sSleep').innerText = sleep + " hrs";
+        document.getElementById('sWater').innerText = water + " L";
+        document.getElementById('sWeight').innerText = weight + " kg";
+
+        chart.data.datasets[0].data = [steps, sleep, water, weight];
+        chart.update();
+
+        document.getElementById('summaryText').innerText =
+            "Average activity looks good. Stay hydrated and maintain regular sleep for better health!";
+    }
+</script>
+
+</body>
+</html>
